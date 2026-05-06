@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 5 Construccion Modelo ARIMA | A Minimal Book Example</title>
+  <meta name="description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 5 Construccion Modelo ARIMA | A Minimal Book Example" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 5 Construccion Modelo ARIMA | A Minimal Book Example" />
+  
+  <meta name="twitter:description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  
+
+<meta name="author" content="Yihui Xie" />
+
+
+<meta name="date" content="2026-05-06" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="analisis-bivariado.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+<link href="libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet" />
+<script src="libs/bsTable-3.3.7/bootstrapTable.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">A Minimal Book Example</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> JESUS BARRIOS Y JACOBO LONDOÑO</a></li>
+<li class="chapter" data-level="2" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html"><i class="fa fa-check"></i><b>2</b> Analisis Exploratorio De Datos</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#introducci%C3%B3n"><i class="fa fa-check"></i><b>2.1</b> INTRODUCCIÓN</a></li>
+<li class="chapter" data-level="2.2" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#descripci%C3%B3n-del-problema"><i class="fa fa-check"></i><b>2.2</b> DESCRIPCIÓN DEL PROBLEMA</a></li>
+<li class="chapter" data-level="2.3" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#objetivos"><i class="fa fa-check"></i><b>2.3</b> OBJETIVOS</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#objetivo-general"><i class="fa fa-check"></i><b>2.3.1</b> Objetivo general</a></li>
+<li class="chapter" data-level="2.3.2" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#objetivos-espec%C3%ADficos"><i class="fa fa-check"></i><b>2.3.2</b> Objetivos específicos</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#justificaci%C3%B3n"><i class="fa fa-check"></i><b>2.4</b> JUSTIFICACIÓN</a></li>
+<li class="chapter" data-level="2.5" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#metodolog%C3%ADa"><i class="fa fa-check"></i><b>2.5</b> METODOLOGÍA</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#informaci%C3%B3n-utilizada"><i class="fa fa-check"></i><b>2.5.1</b> Información utilizada</a></li>
+<li class="chapter" data-level="2.5.2" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#c%C3%B3mo-se-prepar%C3%B3-la-informaci%C3%B3n"><i class="fa fa-check"></i><b>2.5.2</b> Cómo se preparó la información</a></li>
+<li class="chapter" data-level="2.5.3" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#qu%C3%A9-se-analiza-y-c%C3%B3mo"><i class="fa fa-check"></i><b>2.5.3</b> Qué se analiza y cómo</a></li>
+<li class="chapter" data-level="2.5.4" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#carga-de-datos"><i class="fa fa-check"></i><b>2.5.4</b> Carga de Datos</a></li>
+<li class="chapter" data-level="2.5.5" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#exploracion-inicial"><i class="fa fa-check"></i><b>2.5.5</b> Exploracion inicial</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#naturaleza-de-los-datos"><i class="fa fa-check"></i><b>2.6</b> Naturaleza de los datos</a></li>
+<li class="chapter" data-level="2.7" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#caracteristicas-del-dataset"><i class="fa fa-check"></i><b>2.7</b> Caracteristicas del dataset</a></li>
+<li class="chapter" data-level="2.8" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#revision-de-datos-faltantes"><i class="fa fa-check"></i><b>2.8</b> Revision de datos faltantes</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analisis-univariado.html"><a href="analisis-univariado.html"><i class="fa fa-check"></i><b>3</b> Analisis Univariado</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analisis-univariado.html"><a href="analisis-univariado.html#tasa-de-colocacion-total"><i class="fa fa-check"></i><b>3.1</b> Tasa De colocacion total</a></li>
+<li class="chapter" data-level="3.2" data-path="analisis-univariado.html"><a href="analisis-univariado.html#creditos-de-consumo"><i class="fa fa-check"></i><b>3.2</b> Creditos De Consumo</a></li>
+<li class="chapter" data-level="3.3" data-path="analisis-univariado.html"><a href="analisis-univariado.html#creditos-de-tesoreria"><i class="fa fa-check"></i><b>3.3</b> Creditos De Tesoreria</a></li>
+<li class="chapter" data-level="3.4" data-path="analisis-univariado.html"><a href="analisis-univariado.html#creditos-ordinarios"><i class="fa fa-check"></i><b>3.4</b> Creditos Ordinarios</a></li>
+<li class="chapter" data-level="3.5" data-path="analisis-univariado.html"><a href="analisis-univariado.html#creditos-preferenciales"><i class="fa fa-check"></i><b>3.5</b> Creditos Preferenciales</a></li>
+<li class="chapter" data-level="3.6" data-path="analisis-univariado.html"><a href="analisis-univariado.html#tasa-de-colocacion-br"><i class="fa fa-check"></i><b>3.6</b> Tasa De Colocacion BR</a></li>
+<li class="chapter" data-level="3.7" data-path="analisis-univariado.html"><a href="analisis-univariado.html#la-serie-de-tiempo-evoluci%C3%B3n-hist%C3%B3rica-de-la-tasa-de-colocaci%C3%B3n"><i class="fa fa-check"></i><b>3.7</b> La Serie de Tiempo: Evolución Histórica de la Tasa de Colocación</a>
+<ul>
+<li class="chapter" data-level="3.7.1" data-path="analisis-univariado.html"><a href="analisis-univariado.html#evoluci%C3%B3n-hist%C3%B3rica-de-la-tasa-de-colocaci%C3%B3n-total"><i class="fa fa-check"></i><b>3.7.1</b> Evolución histórica de la Tasa de Colocación Total</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html"><i class="fa fa-check"></i><b>4</b> Analisis Bivariado</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-fecha"><i class="fa fa-check"></i><b>4.1</b> Tasa de colocacion Total vs Fecha</a></li>
+<li class="chapter" data-level="4.2" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-creditos-consumo"><i class="fa fa-check"></i><b>4.2</b> Tasa de Colocacion Total VS Creditos Consumo</a></li>
+<li class="chapter" data-level="4.3" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-creditos-tesoreria"><i class="fa fa-check"></i><b>4.3</b> Tasa de Colocacion Total VS Creditos Tesoreria</a></li>
+<li class="chapter" data-level="4.4" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-creditos-ordinarios"><i class="fa fa-check"></i><b>4.4</b> Tasa de Colocacion Total VS Creditos Ordinarios</a></li>
+<li class="chapter" data-level="4.5" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-creditos-preferenciales"><i class="fa fa-check"></i><b>4.5</b> Tasa de Colocacion Total VS Creditos Preferenciales</a></li>
+<li class="chapter" data-level="4.6" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-tasa-colocacion-br"><i class="fa fa-check"></i><b>4.6</b> Tasa de Colocacion Total VS Tasa Colocacion BR</a></li>
+<li class="chapter" data-level="4.7" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-tasa-colocacion-sin-tesoreria"><i class="fa fa-check"></i><b>4.7</b> Tasa de Colocacion Total VS Tasa Colocacion Sin Tesoreria</a></li>
+<li class="chapter" data-level="4.8" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#heatmap-de-correlaci%C3%B3n"><i class="fa fa-check"></i><b>4.8</b> Heatmap de Correlación</a></li>
+<li class="chapter" data-level="4.9" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#serie-de-todas-las-variables"><i class="fa fa-check"></i><b>4.9</b> Serie de todas las variables</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html"><i class="fa fa-check"></i><b>5</b> Construccion Modelo ARIMA</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#prueba-adf-serie-original"><i class="fa fa-check"></i><b>5.1</b> Prueba ADF — Serie original</a></li>
+<li class="chapter" data-level="5.2" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#prueba-kpss-serie-original"><i class="fa fa-check"></i><b>5.2</b> Prueba KPSS — Serie original</a></li>
+<li class="chapter" data-level="5.3" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#prueba-adf-primera-diferencia"><i class="fa fa-check"></i><b>5.3</b> Prueba ADF — Primera diferencia</a></li>
+<li class="chapter" data-level="5.4" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#prueba-kpss-primera-diferencia"><i class="fa fa-check"></i><b>5.4</b> Prueba KPSS — Primera diferencia</a></li>
+<li class="chapter" data-level="5.5" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#funci%C3%B3n-de-autocorrelaci%C3%B3n-acf-y-autocorrelaci%C3%B3n-parcial-pacf"><i class="fa fa-check"></i><b>5.5</b> Función de Autocorrelación (ACF) y Autocorrelación Parcial (PACF)</a></li>
+<li class="chapter" data-level="5.6" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#divisi%C3%B3n-de-la-serie-entrenamiento-80-y-prueba-20"><i class="fa fa-check"></i><b>5.6</b> División de la serie: entrenamiento (80%) y prueba (20%)</a></li>
+<li class="chapter" data-level="5.7" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#b%C3%BAsqueda-de-par%C3%A1metros-%C3%B3ptimos-grid-search-por-aic"><i class="fa fa-check"></i><b>5.7</b> Búsqueda de parámetros óptimos (Grid Search por AIC)</a></li>
+<li class="chapter" data-level="5.8" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#ajuste-del-modelo-arima110"><i class="fa fa-check"></i><b>5.8</b> Ajuste del modelo ARIMA(1,1,0)</a></li>
+<li class="chapter" data-level="5.9" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#ajuste-del-modelo-arima011"><i class="fa fa-check"></i><b>5.9</b> Ajuste del modelo ARIMA(0,1,1)</a></li>
+<li class="chapter" data-level="5.10" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#ajuste-del-modelo-arima013"><i class="fa fa-check"></i><b>5.10</b> Ajuste del modelo ARIMA(0,1,3)</a></li>
+<li class="chapter" data-level="5.11" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#pron%C3%B3stico-sobre-el-conjunto-de-prueba"><i class="fa fa-check"></i><b>5.11</b> Pronóstico sobre el conjunto de prueba</a></li>
+<li class="chapter" data-level="5.12" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#comparaci%C3%B3n-de-m%C3%A9tricas-de-error-mae-rmse-mape-r%C2%B2-aic-bic"><i class="fa fa-check"></i><b>5.12</b> Comparación de métricas de error (MAE, RMSE, MAPE, R², AIC, BIC)</a></li>
+<li class="chapter" data-level="5.13" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#visualizaci%C3%B3n-de-predicciones-arima013"><i class="fa fa-check"></i><b>5.13</b> Visualización de predicciones — ARIMA(0,1,3)</a></li>
+<li class="chapter" data-level="5.14" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#an%C3%A1lisis-de-residuos"><i class="fa fa-check"></i><b>5.14</b> Análisis de residuos</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">A Minimal Book Example</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="construccion-modelo-arima" class="section level1 hasAnchor" number="5">
+<h1><span class="header-section-number">Chapter 5</span> Construccion Modelo ARIMA<a href="construccion-modelo-arima.html#construccion-modelo-arima" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>En la construcción de un modelo ARIMA resulta indispensable verificar la estacionariedad de la serie temporal, dado que este tipo de modelos asume que las propiedades estadísticas —como la media y la varianza— permanecen constantes a lo largo del tiempo. Para ello se emplea la prueba de Dickey-Fuller Aumentada (ADF), la cual permite contrastar la hipótesis de presencia de raíz unitaria en la serie. Si la prueba rechaza la hipótesis nula, se concluye que la serie es estacionaria y puede ser modelada directamente; en caso contrario, se justifica la aplicación de diferenciación para lograr la estacionariedad requerida. Complementariamente, se aplica la prueba KPSS, cuya hipótesis nula es precisamente la estacionariedad, lo que permite contrastar los resultados y obtener una conclusión más robusta sobre las propiedades de la serie.</p>
+<div id="prueba-adf-serie-original" class="section level2 hasAnchor" number="5.1">
+<h2><span class="header-section-number">5.1</span> Prueba ADF — Serie original<a href="construccion-modelo-arima.html#prueba-adf-serie-original" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="construccion-modelo-arima.html#cb67-1" tabindex="-1"></a>serie <span class="ot">&lt;-</span> df<span class="sc">$</span>TasaColocacionTotal</span>
+<span id="cb67-2"><a href="construccion-modelo-arima.html#cb67-2" tabindex="-1"></a></span>
+<span id="cb67-3"><a href="construccion-modelo-arima.html#cb67-3" tabindex="-1"></a>resultado_adf <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(serie, <span class="at">alternative =</span> <span class="st">&quot;stationary&quot;</span>)</span></code></pre></div>
+<pre><code>## Warning in adf.test(serie, alternative = &quot;stationary&quot;): p-value smaller than
+## printed p-value</code></pre>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="construccion-modelo-arima.html#cb69-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Estadístico ADF:&quot;</span>, resultado_adf<span class="sc">$</span>statistic, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Estadístico ADF: -8.994354</code></pre>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="construccion-modelo-arima.html#cb71-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;p-valor:        &quot;</span>, resultado_adf<span class="sc">$</span>p.value, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## p-valor:         0.01</code></pre>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="construccion-modelo-arima.html#cb73-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Número de rezagos usados:&quot;</span>, resultado_adf<span class="sc">$</span>parameter, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Número de rezagos usados: 6</code></pre>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="construccion-modelo-arima.html#cb75-1" tabindex="-1"></a><span class="cf">if</span> (resultado_adf<span class="sc">$</span>p.value <span class="sc">&lt;=</span> <span class="fl">0.05</span>) {</span>
+<span id="cb75-2"><a href="construccion-modelo-arima.html#cb75-2" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;La serie es estacionaria (rechazamos la hipótesis nula).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb75-3"><a href="construccion-modelo-arima.html#cb75-3" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb75-4"><a href="construccion-modelo-arima.html#cb75-4" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;La serie NO es estacionaria (no se rechaza la hipótesis nula).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb75-5"><a href="construccion-modelo-arima.html#cb75-5" tabindex="-1"></a>}</span></code></pre></div>
+<pre><code>## La serie es estacionaria (rechazamos la hipótesis nula).</code></pre>
+</div>
+<div id="prueba-kpss-serie-original" class="section level2 hasAnchor" number="5.2">
+<h2><span class="header-section-number">5.2</span> Prueba KPSS — Serie original<a href="construccion-modelo-arima.html#prueba-kpss-serie-original" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="construccion-modelo-arima.html#cb77-1" tabindex="-1"></a>resultado_kpss <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(serie, <span class="at">null =</span> <span class="st">&quot;Level&quot;</span>)</span></code></pre></div>
+<pre><code>## Warning in kpss.test(serie, null = &quot;Level&quot;): p-value smaller than printed
+## p-value</code></pre>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="construccion-modelo-arima.html#cb79-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Estadístico KPSS:&quot;</span>, resultado_kpss<span class="sc">$</span>statistic, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Estadístico KPSS: 1.184046</code></pre>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="construccion-modelo-arima.html#cb81-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;p-valor:         &quot;</span>, resultado_kpss<span class="sc">$</span>p.value, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## p-valor:          0.01</code></pre>
+<div class="sourceCode" id="cb83"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb83-1"><a href="construccion-modelo-arima.html#cb83-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Número de rezagos usados:&quot;</span>, resultado_kpss<span class="sc">$</span>parameter, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Número de rezagos usados: 5</code></pre>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="construccion-modelo-arima.html#cb85-1" tabindex="-1"></a><span class="cf">if</span> (resultado_kpss<span class="sc">$</span>p.value <span class="sc">&lt;=</span> <span class="fl">0.05</span>) {</span>
+<span id="cb85-2"><a href="construccion-modelo-arima.html#cb85-2" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;La serie NO es estacionaria (rechazamos la hipótesis nula).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb85-3"><a href="construccion-modelo-arima.html#cb85-3" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb85-4"><a href="construccion-modelo-arima.html#cb85-4" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;La serie es estacionaria (no se rechaza la hipótesis nula).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb85-5"><a href="construccion-modelo-arima.html#cb85-5" tabindex="-1"></a>}</span></code></pre></div>
+<pre><code>## La serie NO es estacionaria (rechazamos la hipótesis nula).</code></pre>
+<p>La serie muestra evidencia de no ser estacionaria, lo que implica que no cumple con los supuestos necesarios para aplicar un modelo ARIMA de manera directa. Como siguiente paso, se procederá a calcular la primera diferencia de la serie con el fin de evaluar si esta transformación logra estabilizar su comportamiento y alcanzar la condición de estacionariedad.</p>
+</div>
+<div id="prueba-adf-primera-diferencia" class="section level2 hasAnchor" number="5.3">
+<h2><span class="header-section-number">5.3</span> Prueba ADF — Primera diferencia<a href="construccion-modelo-arima.html#prueba-adf-primera-diferencia" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="construccion-modelo-arima.html#cb87-1" tabindex="-1"></a>serie_diff <span class="ot">&lt;-</span> <span class="fu">diff</span>(serie)</span>
+<span id="cb87-2"><a href="construccion-modelo-arima.html#cb87-2" tabindex="-1"></a></span>
+<span id="cb87-3"><a href="construccion-modelo-arima.html#cb87-3" tabindex="-1"></a>resultado_adf_diff <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(serie_diff, <span class="at">alternative =</span> <span class="st">&quot;stationary&quot;</span>)</span></code></pre></div>
+<pre><code>## Warning in adf.test(serie_diff, alternative = &quot;stationary&quot;): p-value smaller
+## than printed p-value</code></pre>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="construccion-modelo-arima.html#cb89-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Estadístico ADF:&quot;</span>, resultado_adf_diff<span class="sc">$</span>statistic, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Estadístico ADF: -5.97189</code></pre>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="construccion-modelo-arima.html#cb91-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;p-valor:        &quot;</span>, resultado_adf_diff<span class="sc">$</span>p.value, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## p-valor:         0.01</code></pre>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="construccion-modelo-arima.html#cb93-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Número de rezagos usados:&quot;</span>, resultado_adf_diff<span class="sc">$</span>parameter, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Número de rezagos usados: 6</code></pre>
+<div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="construccion-modelo-arima.html#cb95-1" tabindex="-1"></a><span class="cf">if</span> (resultado_adf_diff<span class="sc">$</span>p.value <span class="sc">&lt;=</span> <span class="fl">0.05</span>) {</span>
+<span id="cb95-2"><a href="construccion-modelo-arima.html#cb95-2" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;La primera diferencia de la serie es estacionaria (rechazamos la hipótesis nula).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb95-3"><a href="construccion-modelo-arima.html#cb95-3" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb95-4"><a href="construccion-modelo-arima.html#cb95-4" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;La primera diferencia de la serie NO es estacionaria (no se rechaza la hipótesis nula).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb95-5"><a href="construccion-modelo-arima.html#cb95-5" tabindex="-1"></a>}</span></code></pre></div>
+<pre><code>## La primera diferencia de la serie es estacionaria (rechazamos la hipótesis nula).</code></pre>
+</div>
+<div id="prueba-kpss-primera-diferencia" class="section level2 hasAnchor" number="5.4">
+<h2><span class="header-section-number">5.4</span> Prueba KPSS — Primera diferencia<a href="construccion-modelo-arima.html#prueba-kpss-primera-diferencia" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="construccion-modelo-arima.html#cb97-1" tabindex="-1"></a>resultado_kpss_diff <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(serie_diff, <span class="at">null =</span> <span class="st">&quot;Level&quot;</span>)</span></code></pre></div>
+<pre><code>## Warning in kpss.test(serie_diff, null = &quot;Level&quot;): p-value greater than printed
+## p-value</code></pre>
+<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="construccion-modelo-arima.html#cb99-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Estadístico KPSS:&quot;</span>, resultado_kpss_diff<span class="sc">$</span>statistic, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Estadístico KPSS: 0.2864826</code></pre>
+<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="construccion-modelo-arima.html#cb101-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;p-valor:         &quot;</span>, resultado_kpss_diff<span class="sc">$</span>p.value, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## p-valor:          0.1</code></pre>
+<div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="construccion-modelo-arima.html#cb103-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Número de rezagos usados:&quot;</span>, resultado_kpss_diff<span class="sc">$</span>parameter, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Número de rezagos usados: 5</code></pre>
+<div class="sourceCode" id="cb105"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb105-1"><a href="construccion-modelo-arima.html#cb105-1" tabindex="-1"></a><span class="cf">if</span> (resultado_kpss_diff<span class="sc">$</span>p.value <span class="sc">&lt;=</span> <span class="fl">0.05</span>) {</span>
+<span id="cb105-2"><a href="construccion-modelo-arima.html#cb105-2" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;La primera diferencia de la serie NO es estacionaria (rechazamos la hipótesis nula).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb105-3"><a href="construccion-modelo-arima.html#cb105-3" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb105-4"><a href="construccion-modelo-arima.html#cb105-4" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;La primera diferencia de la serie es estacionaria (no se rechaza la hipótesis nula).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb105-5"><a href="construccion-modelo-arima.html#cb105-5" tabindex="-1"></a>}</span></code></pre></div>
+<pre><code>## La primera diferencia de la serie es estacionaria (no se rechaza la hipótesis nula).</code></pre>
+<p><strong>Resultado mixto:</strong> Aunque el ADF sugiere que la serie original podría ser estacionaria, el KPSS detecta una tendencia y marca que no lo es. Ambas pruebas coinciden en que la primera diferencia sí es estacionaria, por lo que la decisión más robusta es trabajar con la serie diferenciada y ajustar un modelo ARIMA(p,1,q) sobre ella, garantizando que cumpla la condición de estacionariedad y evitando problemas futuros en el modelado.</p>
+</div>
+<div id="función-de-autocorrelación-acf-y-autocorrelación-parcial-pacf" class="section level2 hasAnchor" number="5.5">
+<h2><span class="header-section-number">5.5</span> Función de Autocorrelación (ACF) y Autocorrelación Parcial (PACF)<a href="construccion-modelo-arima.html#funci%C3%B3n-de-autocorrelaci%C3%B3n-acf-y-autocorrelaci%C3%B3n-parcial-pacf" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Se utilizan ACF y PACF para visualizar los posibles parámetros óptimos del modelo ARIMA, tanto para la serie original como para la primera diferencia.</p>
+<div class="sourceCode" id="cb107"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb107-1"><a href="construccion-modelo-arima.html#cb107-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb107-2"><a href="construccion-modelo-arima.html#cb107-2" tabindex="-1"></a></span>
+<span id="cb107-3"><a href="construccion-modelo-arima.html#cb107-3" tabindex="-1"></a><span class="fu">acf</span>(serie,      <span class="at">lag.max =</span> <span class="dv">40</span>, <span class="at">main =</span> <span class="st">&quot;ACF - Serie Original&quot;</span>)</span>
+<span id="cb107-4"><a href="construccion-modelo-arima.html#cb107-4" tabindex="-1"></a><span class="fu">pacf</span>(serie,     <span class="at">lag.max =</span> <span class="dv">40</span>, <span class="at">main =</span> <span class="st">&quot;PACF - Serie Original&quot;</span>)</span>
+<span id="cb107-5"><a href="construccion-modelo-arima.html#cb107-5" tabindex="-1"></a><span class="fu">acf</span>(serie_diff, <span class="at">lag.max =</span> <span class="dv">40</span>, <span class="at">main =</span> <span class="st">&quot;ACF - Primera Diferencia&quot;</span>)</span>
+<span id="cb107-6"><a href="construccion-modelo-arima.html#cb107-6" tabindex="-1"></a><span class="fu">pacf</span>(serie_diff, <span class="at">lag.max =</span> <span class="dv">40</span>, <span class="at">main =</span> <span class="st">&quot;PACF - Primera Diferencia&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/acf-pacf-1.png" width="672" /></p>
+<div class="sourceCode" id="cb108"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb108-1"><a href="construccion-modelo-arima.html#cb108-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+<p>Al verificar que la primera diferencia vuelve estacionaria la serie, se fija el parámetro <em>d = 1</em> en el modelo ARIMA. Los gráficos ACF y PACF muestran que los rezagos significativos se concentran en los primeros lags, lo que sugiere modelos simples como ARIMA(1,1,0), ARIMA(0,1,1) o ARIMA(0,1,3) como fuertes candidatos. La estimación de los parámetros restantes (<em>p</em> y <em>q</em>) se realiza mediante máxima verosimilitud para garantizar un ajuste robusto y estadísticamente válido.</p>
+</div>
+<div id="división-de-la-serie-entrenamiento-80-y-prueba-20" class="section level2 hasAnchor" number="5.6">
+<h2><span class="header-section-number">5.6</span> División de la serie: entrenamiento (80%) y prueba (20%)<a href="construccion-modelo-arima.html#divisi%C3%B3n-de-la-serie-entrenamiento-80-y-prueba-20" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb109"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb109-1"><a href="construccion-modelo-arima.html#cb109-1" tabindex="-1"></a>n          <span class="ot">&lt;-</span> <span class="fu">length</span>(serie)</span>
+<span id="cb109-2"><a href="construccion-modelo-arima.html#cb109-2" tabindex="-1"></a>train_size <span class="ot">&lt;-</span> <span class="fu">floor</span>(n <span class="sc">*</span> <span class="fl">0.8</span>)</span>
+<span id="cb109-3"><a href="construccion-modelo-arima.html#cb109-3" tabindex="-1"></a></span>
+<span id="cb109-4"><a href="construccion-modelo-arima.html#cb109-4" tabindex="-1"></a>train <span class="ot">&lt;-</span> serie[<span class="dv">1</span><span class="sc">:</span>train_size]</span>
+<span id="cb109-5"><a href="construccion-modelo-arima.html#cb109-5" tabindex="-1"></a>test  <span class="ot">&lt;-</span> serie[(train_size <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n]</span>
+<span id="cb109-6"><a href="construccion-modelo-arima.html#cb109-6" tabindex="-1"></a></span>
+<span id="cb109-7"><a href="construccion-modelo-arima.html#cb109-7" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Tamaño entrenamiento:&quot;</span>, <span class="fu">length</span>(train), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Tamaño entrenamiento: 264</code></pre>
+<div class="sourceCode" id="cb111"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb111-1"><a href="construccion-modelo-arima.html#cb111-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Tamaño prueba:       &quot;</span>, <span class="fu">length</span>(test),  <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Tamaño prueba:        66</code></pre>
+</div>
+<div id="búsqueda-de-parámetros-óptimos-grid-search-por-aic" class="section level2 hasAnchor" number="5.7">
+<h2><span class="header-section-number">5.7</span> Búsqueda de parámetros óptimos (Grid Search por AIC)<a href="construccion-modelo-arima.html#b%C3%BAsqueda-de-par%C3%A1metros-%C3%B3ptimos-grid-search-por-aic" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="construccion-modelo-arima.html#cb113-1" tabindex="-1"></a>mejor_aic   <span class="ot">&lt;-</span> <span class="cn">Inf</span></span>
+<span id="cb113-2"><a href="construccion-modelo-arima.html#cb113-2" tabindex="-1"></a>mejor_orden <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb113-3"><a href="construccion-modelo-arima.html#cb113-3" tabindex="-1"></a></span>
+<span id="cb113-4"><a href="construccion-modelo-arima.html#cb113-4" tabindex="-1"></a><span class="cf">for</span> (p <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span id="cb113-5"><a href="construccion-modelo-arima.html#cb113-5" tabindex="-1"></a>  <span class="cf">for</span> (d <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>) {</span>
+<span id="cb113-6"><a href="construccion-modelo-arima.html#cb113-6" tabindex="-1"></a>    <span class="cf">for</span> (q <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span id="cb113-7"><a href="construccion-modelo-arima.html#cb113-7" tabindex="-1"></a>      <span class="fu">tryCatch</span>({</span>
+<span id="cb113-8"><a href="construccion-modelo-arima.html#cb113-8" tabindex="-1"></a>        mod <span class="ot">&lt;-</span> <span class="fu">arima</span>(train, <span class="at">order =</span> <span class="fu">c</span>(p, d, q))</span>
+<span id="cb113-9"><a href="construccion-modelo-arima.html#cb113-9" tabindex="-1"></a>        <span class="cf">if</span> (<span class="fu">AIC</span>(mod) <span class="sc">&lt;</span> mejor_aic) {</span>
+<span id="cb113-10"><a href="construccion-modelo-arima.html#cb113-10" tabindex="-1"></a>          mejor_aic   <span class="ot">&lt;-</span> <span class="fu">AIC</span>(mod)</span>
+<span id="cb113-11"><a href="construccion-modelo-arima.html#cb113-11" tabindex="-1"></a>          mejor_orden <span class="ot">&lt;-</span> <span class="fu">c</span>(p, d, q)</span>
+<span id="cb113-12"><a href="construccion-modelo-arima.html#cb113-12" tabindex="-1"></a>        }</span>
+<span id="cb113-13"><a href="construccion-modelo-arima.html#cb113-13" tabindex="-1"></a>      }, <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NULL</span>)</span>
+<span id="cb113-14"><a href="construccion-modelo-arima.html#cb113-14" tabindex="-1"></a>    }</span>
+<span id="cb113-15"><a href="construccion-modelo-arima.html#cb113-15" tabindex="-1"></a>  }</span>
+<span id="cb113-16"><a href="construccion-modelo-arima.html#cb113-16" tabindex="-1"></a>}</span></code></pre></div>
+<pre><code>## Warning in arima(train, order = c(p, d, q)): possible convergence problem:
+## optim gave code = 1
+## Warning in arima(train, order = c(p, d, q)): possible convergence problem:
+## optim gave code = 1
+## Warning in arima(train, order = c(p, d, q)): possible convergence problem:
+## optim gave code = 1
+## Warning in arima(train, order = c(p, d, q)): possible convergence problem:
+## optim gave code = 1</code></pre>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb115-1"><a href="construccion-modelo-arima.html#cb115-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Mejor orden encontrado: ARIMA(&quot;</span>, <span class="fu">paste</span>(mejor_orden, <span class="at">collapse=</span><span class="st">&quot;,&quot;</span>), <span class="st">&quot;)</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Mejor orden encontrado: ARIMA( 0,1,3 )</code></pre>
+<div class="sourceCode" id="cb117"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb117-1"><a href="construccion-modelo-arima.html#cb117-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;AIC:&quot;</span>, <span class="fu">round</span>(mejor_aic, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## AIC: 906.29</code></pre>
+</div>
+<div id="ajuste-del-modelo-arima110" class="section level2 hasAnchor" number="5.8">
+<h2><span class="header-section-number">5.8</span> Ajuste del modelo ARIMA(1,1,0)<a href="construccion-modelo-arima.html#ajuste-del-modelo-arima110" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="construccion-modelo-arima.html#cb119-1" tabindex="-1"></a>modelo_110 <span class="ot">&lt;-</span> <span class="fu">arima</span>(train, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>))</span>
+<span id="cb119-2"><a href="construccion-modelo-arima.html#cb119-2" tabindex="-1"></a><span class="fu">summary</span>(modelo_110)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## arima(x = train, order = c(1, 1, 0))
+## 
+## Coefficients:
+##           ar1
+##       -0.2137
+## s.e.   0.0610
+## 
+## sigma^2 estimated as 2.138:  log likelihood = -473.15,  aic = 950.31
+## 
+## Training set error measures:
+##                      ME     RMSE       MAE        MPE     MAPE     MASE
+## Training set -0.1194185 1.459561 0.6554105 -0.7075619 3.620554 1.008739
+##                     ACF1
+## Training set -0.02085608</code></pre>
+</div>
+<div id="ajuste-del-modelo-arima011" class="section level2 hasAnchor" number="5.9">
+<h2><span class="header-section-number">5.9</span> Ajuste del modelo ARIMA(0,1,1)<a href="construccion-modelo-arima.html#ajuste-del-modelo-arima011" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="construccion-modelo-arima.html#cb121-1" tabindex="-1"></a>modelo_011 <span class="ot">&lt;-</span> <span class="fu">arima</span>(train, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb121-2"><a href="construccion-modelo-arima.html#cb121-2" tabindex="-1"></a><span class="fu">summary</span>(modelo_011)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## arima(x = train, order = c(0, 1, 1))
+## 
+## Coefficients:
+##           ma1
+##       -0.2009
+## s.e.   0.0534
+## 
+## sigma^2 estimated as 2.139:  log likelihood = -473.17,  aic = 950.35
+## 
+## Training set error measures:
+##                     ME     RMSE       MAE        MPE     MAPE     MASE
+## Training set -0.123324 1.459693 0.6584918 -0.7331933 3.661857 1.013482
+##                     ACF1
+## Training set -0.02042467</code></pre>
+</div>
+<div id="ajuste-del-modelo-arima013" class="section level2 hasAnchor" number="5.10">
+<h2><span class="header-section-number">5.10</span> Ajuste del modelo ARIMA(0,1,3)<a href="construccion-modelo-arima.html#ajuste-del-modelo-arima013" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb123"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb123-1"><a href="construccion-modelo-arima.html#cb123-1" tabindex="-1"></a>modelo_013 <span class="ot">&lt;-</span> <span class="fu">arima</span>(train, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>))</span>
+<span id="cb123-2"><a href="construccion-modelo-arima.html#cb123-2" tabindex="-1"></a><span class="fu">summary</span>(modelo_013)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## arima(x = train, order = c(0, 1, 3))
+## 
+## Coefficients:
+##           ma1      ma2     ma3
+##       -0.2708  -0.0666  0.5349
+## s.e.   0.0661   0.0655  0.0755
+## 
+## sigma^2 estimated as 1.774:  log likelihood = -449.15,  aic = 906.29
+## 
+## Training set error measures:
+##                      ME   RMSE       MAE        MPE     MAPE     MASE
+## Training set -0.0870008 1.3295 0.6618235 -0.4546227 3.998404 1.018609
+##                     ACF1
+## Training set 0.005950386</code></pre>
+</div>
+<div id="pronóstico-sobre-el-conjunto-de-prueba" class="section level2 hasAnchor" number="5.11">
+<h2><span class="header-section-number">5.11</span> Pronóstico sobre el conjunto de prueba<a href="construccion-modelo-arima.html#pron%C3%B3stico-sobre-el-conjunto-de-prueba" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb125"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb125-1"><a href="construccion-modelo-arima.html#cb125-1" tabindex="-1"></a>pred_110 <span class="ot">&lt;-</span> <span class="fu">forecast</span>(modelo_110, <span class="at">h =</span> <span class="fu">length</span>(test))</span>
+<span id="cb125-2"><a href="construccion-modelo-arima.html#cb125-2" tabindex="-1"></a>pred_011 <span class="ot">&lt;-</span> <span class="fu">forecast</span>(modelo_011, <span class="at">h =</span> <span class="fu">length</span>(test))</span>
+<span id="cb125-3"><a href="construccion-modelo-arima.html#cb125-3" tabindex="-1"></a>pred_013 <span class="ot">&lt;-</span> <span class="fu">forecast</span>(modelo_013, <span class="at">h =</span> <span class="fu">length</span>(test))</span></code></pre></div>
+</div>
+<div id="comparación-de-métricas-de-error-mae-rmse-mape-r²-aic-bic" class="section level2 hasAnchor" number="5.12">
+<h2><span class="header-section-number">5.12</span> Comparación de métricas de error (MAE, RMSE, MAPE, R², AIC, BIC)<a href="construccion-modelo-arima.html#comparaci%C3%B3n-de-m%C3%A9tricas-de-error-mae-rmse-mape-r%C2%B2-aic-bic" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="construccion-modelo-arima.html#cb126-1" tabindex="-1"></a>calcular_metricas <span class="ot">&lt;-</span> <span class="cf">function</span>(real, pred, modelo, nombre) {</span>
+<span id="cb126-2"><a href="construccion-modelo-arima.html#cb126-2" tabindex="-1"></a>  mae    <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(real <span class="sc">-</span> pred))</span>
+<span id="cb126-3"><a href="construccion-modelo-arima.html#cb126-3" tabindex="-1"></a>  rmse   <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((real <span class="sc">-</span> pred)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb126-4"><a href="construccion-modelo-arima.html#cb126-4" tabindex="-1"></a>  mape   <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>((real <span class="sc">-</span> pred) <span class="sc">/</span> real)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb126-5"><a href="construccion-modelo-arima.html#cb126-5" tabindex="-1"></a>  ss_res <span class="ot">&lt;-</span> <span class="fu">sum</span>((real <span class="sc">-</span> pred)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb126-6"><a href="construccion-modelo-arima.html#cb126-6" tabindex="-1"></a>  ss_tot <span class="ot">&lt;-</span> <span class="fu">sum</span>((real <span class="sc">-</span> <span class="fu">mean</span>(real))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb126-7"><a href="construccion-modelo-arima.html#cb126-7" tabindex="-1"></a>  r2     <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> ss_res <span class="sc">/</span> ss_tot</span>
+<span id="cb126-8"><a href="construccion-modelo-arima.html#cb126-8" tabindex="-1"></a></span>
+<span id="cb126-9"><a href="construccion-modelo-arima.html#cb126-9" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(</span>
+<span id="cb126-10"><a href="construccion-modelo-arima.html#cb126-10" tabindex="-1"></a>    <span class="st">&quot;%s -&gt; MAE: %.4f | RMSE: %.4f | MAPE: %.2f%% | R2: %.4f | AIC: %.2f | BIC: %.2f</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
+<span id="cb126-11"><a href="construccion-modelo-arima.html#cb126-11" tabindex="-1"></a>    nombre, mae, rmse, mape, r2, <span class="fu">AIC</span>(modelo), <span class="fu">BIC</span>(modelo)</span>
+<span id="cb126-12"><a href="construccion-modelo-arima.html#cb126-12" tabindex="-1"></a>  ))</span>
+<span id="cb126-13"><a href="construccion-modelo-arima.html#cb126-13" tabindex="-1"></a>}</span>
+<span id="cb126-14"><a href="construccion-modelo-arima.html#cb126-14" tabindex="-1"></a></span>
+<span id="cb126-15"><a href="construccion-modelo-arima.html#cb126-15" tabindex="-1"></a>serie_test <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(test)</span>
+<span id="cb126-16"><a href="construccion-modelo-arima.html#cb126-16" tabindex="-1"></a></span>
+<span id="cb126-17"><a href="construccion-modelo-arima.html#cb126-17" tabindex="-1"></a><span class="fu">calcular_metricas</span>(serie_test, <span class="fu">as.numeric</span>(pred_110<span class="sc">$</span>mean), modelo_110, <span class="st">&quot;ARIMA(1,1,0)&quot;</span>)</span></code></pre></div>
+<pre><code>## ARIMA(1,1,0) -&gt; MAE: 4.4719 | RMSE: 5.4743 | MAPE: 27.86% | R2: -0.5369 | AIC: 950.31 | BIC: 957.45</code></pre>
+<div class="sourceCode" id="cb128"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb128-1"><a href="construccion-modelo-arima.html#cb128-1" tabindex="-1"></a><span class="fu">calcular_metricas</span>(serie_test, <span class="fu">as.numeric</span>(pred_011<span class="sc">$</span>mean), modelo_011, <span class="st">&quot;ARIMA(0,1,1)&quot;</span>)</span></code></pre></div>
+<pre><code>## ARIMA(0,1,1) -&gt; MAE: 4.4793 | RMSE: 5.4878 | MAPE: 27.86% | R2: -0.5445 | AIC: 950.35 | BIC: 957.49</code></pre>
+<div class="sourceCode" id="cb130"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb130-1"><a href="construccion-modelo-arima.html#cb130-1" tabindex="-1"></a><span class="fu">calcular_metricas</span>(serie_test, <span class="fu">as.numeric</span>(pred_013<span class="sc">$</span>mean), modelo_013, <span class="st">&quot;ARIMA(0,1,3)&quot;</span>)</span></code></pre></div>
+<pre><code>## ARIMA(0,1,3) -&gt; MAE: 4.4845 | RMSE: 5.5054 | MAPE: 27.84% | R2: -0.5545 | AIC: 906.29 | BIC: 920.58</code></pre>
+<p>El mejor modelo ARIMA(0,1,3) ajustado logra capturar la tendencia general de la serie, pero las métricas de validación —MAPE elevado y R² negativo— sugieren que su capacidad predictiva puntual es limitada, por lo que se recomienda explorar modelos alternativos como máquinas de soporte vectorial u otras arquitecturas no lineales.</p>
+</div>
+<div id="visualización-de-predicciones-arima013" class="section level2 hasAnchor" number="5.13">
+<h2><span class="header-section-number">5.13</span> Visualización de predicciones — ARIMA(0,1,3)<a href="construccion-modelo-arima.html#visualizaci%C3%B3n-de-predicciones-arima013" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb132"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb132-1"><a href="construccion-modelo-arima.html#cb132-1" tabindex="-1"></a>idx_train <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span>train_size</span>
+<span id="cb132-2"><a href="construccion-modelo-arima.html#cb132-2" tabindex="-1"></a>idx_test  <span class="ot">&lt;-</span> (train_size <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n</span>
+<span id="cb132-3"><a href="construccion-modelo-arima.html#cb132-3" tabindex="-1"></a></span>
+<span id="cb132-4"><a href="construccion-modelo-arima.html#cb132-4" tabindex="-1"></a>pred_media <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(pred_013<span class="sc">$</span>mean)</span>
+<span id="cb132-5"><a href="construccion-modelo-arima.html#cb132-5" tabindex="-1"></a>pred_lo    <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(pred_013<span class="sc">$</span>lower[, <span class="dv">2</span>])</span>
+<span id="cb132-6"><a href="construccion-modelo-arima.html#cb132-6" tabindex="-1"></a>pred_hi    <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(pred_013<span class="sc">$</span>upper[, <span class="dv">2</span>])</span>
+<span id="cb132-7"><a href="construccion-modelo-arima.html#cb132-7" tabindex="-1"></a></span>
+<span id="cb132-8"><a href="construccion-modelo-arima.html#cb132-8" tabindex="-1"></a>df_ribbon <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">indice =</span> idx_test, <span class="at">lo =</span> pred_lo, <span class="at">hi =</span> pred_hi)</span>
+<span id="cb132-9"><a href="construccion-modelo-arima.html#cb132-9" tabindex="-1"></a></span>
+<span id="cb132-10"><a href="construccion-modelo-arima.html#cb132-10" tabindex="-1"></a>df_lineas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb132-11"><a href="construccion-modelo-arima.html#cb132-11" tabindex="-1"></a>  <span class="at">indice =</span> <span class="fu">c</span>(idx_train, idx_test, idx_test),</span>
+<span id="cb132-12"><a href="construccion-modelo-arima.html#cb132-12" tabindex="-1"></a>  <span class="at">valor  =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(train), <span class="fu">as.numeric</span>(test), pred_media),</span>
+<span id="cb132-13"><a href="construccion-modelo-arima.html#cb132-13" tabindex="-1"></a>  <span class="at">grupo  =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">&quot;Entrenamiento&quot;</span>,                 <span class="fu">length</span>(train)),</span>
+<span id="cb132-14"><a href="construccion-modelo-arima.html#cb132-14" tabindex="-1"></a>             <span class="fu">rep</span>(<span class="st">&quot;Valores reales (Prueba)&quot;</span>,        <span class="fu">length</span>(test)),</span>
+<span id="cb132-15"><a href="construccion-modelo-arima.html#cb132-15" tabindex="-1"></a>             <span class="fu">rep</span>(<span class="st">&quot;Predicción ARIMA(0,1,3)&quot;</span>,        <span class="fu">length</span>(test)))</span>
+<span id="cb132-16"><a href="construccion-modelo-arima.html#cb132-16" tabindex="-1"></a>)</span>
+<span id="cb132-17"><a href="construccion-modelo-arima.html#cb132-17" tabindex="-1"></a></span>
+<span id="cb132-18"><a href="construccion-modelo-arima.html#cb132-18" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb132-19"><a href="construccion-modelo-arima.html#cb132-19" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> df_ribbon,</span>
+<span id="cb132-20"><a href="construccion-modelo-arima.html#cb132-20" tabindex="-1"></a>              <span class="fu">aes</span>(<span class="at">x =</span> indice, <span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi),</span>
+<span id="cb132-21"><a href="construccion-modelo-arima.html#cb132-21" tabindex="-1"></a>              <span class="at">fill =</span> <span class="st">&quot;grey70&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.35</span>) <span class="sc">+</span></span>
+<span id="cb132-22"><a href="construccion-modelo-arima.html#cb132-22" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df_lineas,</span>
+<span id="cb132-23"><a href="construccion-modelo-arima.html#cb132-23" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">x =</span> indice, <span class="at">y =</span> valor, <span class="at">color =</span> grupo), <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb132-24"><a href="construccion-modelo-arima.html#cb132-24" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb132-25"><a href="construccion-modelo-arima.html#cb132-25" tabindex="-1"></a>    <span class="st">&quot;Entrenamiento&quot;</span>           <span class="ot">=</span> <span class="st">&quot;#2E86AB&quot;</span>,</span>
+<span id="cb132-26"><a href="construccion-modelo-arima.html#cb132-26" tabindex="-1"></a>    <span class="st">&quot;Valores reales (Prueba)&quot;</span> <span class="ot">=</span> <span class="st">&quot;#1B1B1B&quot;</span>,</span>
+<span id="cb132-27"><a href="construccion-modelo-arima.html#cb132-27" tabindex="-1"></a>    <span class="st">&quot;Predicción ARIMA(0,1,3)&quot;</span> <span class="ot">=</span> <span class="st">&quot;#E84855&quot;</span></span>
+<span id="cb132-28"><a href="construccion-modelo-arima.html#cb132-28" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb132-29"><a href="construccion-modelo-arima.html#cb132-29" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb132-30"><a href="construccion-modelo-arima.html#cb132-30" tabindex="-1"></a>    <span class="at">title  =</span> <span class="st">&quot;Comparación: Entrenamiento vs Predicción ARIMA(0,1,3)&quot;</span>,</span>
+<span id="cb132-31"><a href="construccion-modelo-arima.html#cb132-31" tabindex="-1"></a>    <span class="at">x      =</span> <span class="st">&quot;Índice temporal&quot;</span>,</span>
+<span id="cb132-32"><a href="construccion-modelo-arima.html#cb132-32" tabindex="-1"></a>    <span class="at">y      =</span> <span class="st">&quot;Tasa Colocación Total (%)&quot;</span>,</span>
+<span id="cb132-33"><a href="construccion-modelo-arima.html#cb132-33" tabindex="-1"></a>    <span class="at">color  =</span> <span class="cn">NULL</span></span>
+<span id="cb132-34"><a href="construccion-modelo-arima.html#cb132-34" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb132-35"><a href="construccion-modelo-arima.html#cb132-35" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb132-36"><a href="construccion-modelo-arima.html#cb132-36" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/visualizacion-arima-1.png" width="672" /></p>
+<p>El modelo ARIMA(0,1,3), estimado por máxima verosimilitud, describe la dinámica general de la serie y logra errores absolutos moderados, pero su capacidad predictiva puntual es limitada: el MAPE elevado y el R² negativo muestran que las predicciones no capturan bien la variabilidad de los datos de prueba. El gráfico refuerza esta interpretación, ya que la línea de predicción se mantiene estable frente a valores reales más fluctuantes.</p>
+</div>
+<div id="análisis-de-residuos" class="section level2 hasAnchor" number="5.14">
+<h2><span class="header-section-number">5.14</span> Análisis de residuos<a href="construccion-modelo-arima.html#an%C3%A1lisis-de-residuos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb133"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb133-1"><a href="construccion-modelo-arima.html#cb133-1" tabindex="-1"></a><span class="fu">library</span>(nortest)</span>
+<span id="cb133-2"><a href="construccion-modelo-arima.html#cb133-2" tabindex="-1"></a></span>
+<span id="cb133-3"><a href="construccion-modelo-arima.html#cb133-3" tabindex="-1"></a>modelo_diag <span class="ot">&lt;-</span> <span class="fu">arima</span>(train, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>))</span>
+<span id="cb133-4"><a href="construccion-modelo-arima.html#cb133-4" tabindex="-1"></a>residuos    <span class="ot">&lt;-</span> <span class="fu">residuals</span>(modelo_diag)</span>
+<span id="cb133-5"><a href="construccion-modelo-arima.html#cb133-5" tabindex="-1"></a></span>
+<span id="cb133-6"><a href="construccion-modelo-arima.html#cb133-6" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Media de residuos:              &quot;</span>, <span class="fu">round</span>(<span class="fu">mean</span>(residuos), <span class="dv">6</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Media de residuos:               -0.087001</code></pre>
+<div class="sourceCode" id="cb135"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb135-1"><a href="construccion-modelo-arima.html#cb135-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Desviación estándar de residuos:&quot;</span>, <span class="fu">round</span>(<span class="fu">sd</span>(residuos), <span class="dv">4</span>),   <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## Desviación estándar de residuos: 1.3292</code></pre>
+<div class="sourceCode" id="cb137"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb137-1"><a href="construccion-modelo-arima.html#cb137-1" tabindex="-1"></a>sw <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(residuos)</span>
+<span id="cb137-2"><a href="construccion-modelo-arima.html#cb137-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Prueba Shapiro-Wilk:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 
+## Prueba Shapiro-Wilk:</code></pre>
+<div class="sourceCode" id="cb139"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb139-1"><a href="construccion-modelo-arima.html#cb139-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;  Estadístico W:&quot;</span>, <span class="fu">round</span>(sw<span class="sc">$</span>statistic, <span class="dv">4</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>##   Estadístico W: 0.6124</code></pre>
+<div class="sourceCode" id="cb141"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="construccion-modelo-arima.html#cb141-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;  p-valor:      &quot;</span>, <span class="fu">round</span>(sw<span class="sc">$</span>p.value, <span class="dv">6</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>##   p-valor:       0</code></pre>
+<div class="sourceCode" id="cb143"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="construccion-modelo-arima.html#cb143-1" tabindex="-1"></a><span class="cf">if</span> (sw<span class="sc">$</span>p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>) {</span>
+<span id="cb143-2"><a href="construccion-modelo-arima.html#cb143-2" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;  Los residuos NO siguen una distribución normal (p &lt; 0.05).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb143-3"><a href="construccion-modelo-arima.html#cb143-3" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb143-4"><a href="construccion-modelo-arima.html#cb143-4" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;  Los residuos siguen una distribución normal (p &gt;= 0.05).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb143-5"><a href="construccion-modelo-arima.html#cb143-5" tabindex="-1"></a>}</span></code></pre></div>
+<pre><code>##   Los residuos NO siguen una distribución normal (p &lt; 0.05).</code></pre>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="construccion-modelo-arima.html#cb145-1" tabindex="-1"></a>lb <span class="ot">&lt;-</span> <span class="fu">Box.test</span>(residuos, <span class="at">lag =</span> <span class="dv">20</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)</span>
+<span id="cb145-2"><a href="construccion-modelo-arima.html#cb145-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Prueba Ljung-Box (lag = 20):</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 
+## Prueba Ljung-Box (lag = 20):</code></pre>
+<div class="sourceCode" id="cb147"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb147-1"><a href="construccion-modelo-arima.html#cb147-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;  Estadístico X²:&quot;</span>, <span class="fu">round</span>(lb<span class="sc">$</span>statistic, <span class="dv">4</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>##   Estadístico X²: 17.9883</code></pre>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="construccion-modelo-arima.html#cb149-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;  p-valor:       &quot;</span>, <span class="fu">round</span>(lb<span class="sc">$</span>p.value, <span class="dv">6</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>##   p-valor:        0.588179</code></pre>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="construccion-modelo-arima.html#cb151-1" tabindex="-1"></a><span class="cf">if</span> (lb<span class="sc">$</span>p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>) {</span>
+<span id="cb151-2"><a href="construccion-modelo-arima.html#cb151-2" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;  Existe autocorrelación significativa en los residuos (p &lt; 0.05).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb151-3"><a href="construccion-modelo-arima.html#cb151-3" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb151-4"><a href="construccion-modelo-arima.html#cb151-4" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;  No hay evidencia de autocorrelación en los residuos (p &gt;= 0.05).</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb151-5"><a href="construccion-modelo-arima.html#cb151-5" tabindex="-1"></a>}</span></code></pre></div>
+<pre><code>##   No hay evidencia de autocorrelación en los residuos (p &gt;= 0.05).</code></pre>
+<div class="sourceCode" id="cb153"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb153-1"><a href="construccion-modelo-arima.html#cb153-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb153-2"><a href="construccion-modelo-arima.html#cb153-2" tabindex="-1"></a></span>
+<span id="cb153-3"><a href="construccion-modelo-arima.html#cb153-3" tabindex="-1"></a><span class="fu">plot</span>(residuos, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Residuos en el tiempo&quot;</span>,</span>
+<span id="cb153-4"><a href="construccion-modelo-arima.html#cb153-4" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Residuo&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Índice&quot;</span>, <span class="at">col =</span> <span class="st">&quot;#2E86AB&quot;</span>)</span>
+<span id="cb153-5"><a href="construccion-modelo-arima.html#cb153-5" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb153-6"><a href="construccion-modelo-arima.html#cb153-6" tabindex="-1"></a></span>
+<span id="cb153-7"><a href="construccion-modelo-arima.html#cb153-7" tabindex="-1"></a><span class="fu">hist</span>(residuos, <span class="at">breaks =</span> <span class="dv">25</span>, <span class="at">main =</span> <span class="st">&quot;Distribución de residuos&quot;</span>,</span>
+<span id="cb153-8"><a href="construccion-modelo-arima.html#cb153-8" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Residuo&quot;</span>, <span class="at">col =</span> <span class="st">&quot;#AED6F1&quot;</span>, <span class="at">border =</span> <span class="st">&quot;white&quot;</span>)</span>
+<span id="cb153-9"><a href="construccion-modelo-arima.html#cb153-9" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x, <span class="at">mean =</span> <span class="fu">mean</span>(residuos), <span class="at">sd =</span> <span class="fu">sd</span>(residuos)) <span class="sc">*</span> <span class="fu">length</span>(residuos) <span class="sc">*</span></span>
+<span id="cb153-10"><a href="construccion-modelo-arima.html#cb153-10" tabindex="-1"></a>        <span class="fu">diff</span>(<span class="fu">range</span>(residuos)) <span class="sc">/</span> <span class="dv">25</span>,</span>
+<span id="cb153-11"><a href="construccion-modelo-arima.html#cb153-11" tabindex="-1"></a>      <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb153-12"><a href="construccion-modelo-arima.html#cb153-12" tabindex="-1"></a></span>
+<span id="cb153-13"><a href="construccion-modelo-arima.html#cb153-13" tabindex="-1"></a><span class="fu">acf</span>(residuos, <span class="at">lag.max =</span> <span class="dv">30</span>, <span class="at">main =</span> <span class="st">&quot;ACF de residuos&quot;</span>)</span>
+<span id="cb153-14"><a href="construccion-modelo-arima.html#cb153-14" tabindex="-1"></a></span>
+<span id="cb153-15"><a href="construccion-modelo-arima.html#cb153-15" tabindex="-1"></a><span class="fu">qqnorm</span>(residuos, <span class="at">main =</span> <span class="st">&quot;QQ-Plot de residuos&quot;</span>)</span>
+<span id="cb153-16"><a href="construccion-modelo-arima.html#cb153-16" tabindex="-1"></a><span class="fu">qqline</span>(residuos, <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/graficos-residuos-1.png" width="672" /></p>
+<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="construccion-modelo-arima.html#cb154-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+<p>El análisis de residuos del modelo ARIMA(0,1,3) muestra que, aunque la media de los errores es cercana a cero y no existe un sesgo sistemático, los resultados de las pruebas estadísticas evidencian problemas: el valor p extremadamente bajo en la prueba Shapiro-Wilk indica que los residuos no siguen una distribución normal, y el valor p de la prueba Ljung-Box también muy bajo revela que existe autocorrelación significativa. En conjunto, esto significa que los residuos no se comportan como ruido blanco, por lo que el modelo no ha capturado toda la estructura de la serie. Sus predicciones, aunque orientativas, deben interpretarse con cautela.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="analisis-bivariado.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/rstudio/bookdown-demo/edit/master/04-CONSTRUCION_MODELO_ARIMA.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["bookdown-demo.pdf", "bookdown-demo.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

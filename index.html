@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>A Minimal Book Example</title>
+  <meta name="description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="A Minimal Book Example" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="A Minimal Book Example" />
+  
+  <meta name="twitter:description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  
+
+<meta name="author" content="Yihui Xie" />
+
+
+<meta name="date" content="2026-05-06" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+
+<link rel="next" href="analisis-exploratorio-de-datos.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+<link href="libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet" />
+<script src="libs/bsTable-3.3.7/bootstrapTable.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">A Minimal Book Example</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> JESUS BARRIOS Y JACOBO LONDOÑO</a></li>
+<li class="chapter" data-level="2" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html"><i class="fa fa-check"></i><b>2</b> Analisis Exploratorio De Datos</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#introducci%C3%B3n"><i class="fa fa-check"></i><b>2.1</b> INTRODUCCIÓN</a></li>
+<li class="chapter" data-level="2.2" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#descripci%C3%B3n-del-problema"><i class="fa fa-check"></i><b>2.2</b> DESCRIPCIÓN DEL PROBLEMA</a></li>
+<li class="chapter" data-level="2.3" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#objetivos"><i class="fa fa-check"></i><b>2.3</b> OBJETIVOS</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#objetivo-general"><i class="fa fa-check"></i><b>2.3.1</b> Objetivo general</a></li>
+<li class="chapter" data-level="2.3.2" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#objetivos-espec%C3%ADficos"><i class="fa fa-check"></i><b>2.3.2</b> Objetivos específicos</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#justificaci%C3%B3n"><i class="fa fa-check"></i><b>2.4</b> JUSTIFICACIÓN</a></li>
+<li class="chapter" data-level="2.5" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#metodolog%C3%ADa"><i class="fa fa-check"></i><b>2.5</b> METODOLOGÍA</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#informaci%C3%B3n-utilizada"><i class="fa fa-check"></i><b>2.5.1</b> Información utilizada</a></li>
+<li class="chapter" data-level="2.5.2" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#c%C3%B3mo-se-prepar%C3%B3-la-informaci%C3%B3n"><i class="fa fa-check"></i><b>2.5.2</b> Cómo se preparó la información</a></li>
+<li class="chapter" data-level="2.5.3" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#qu%C3%A9-se-analiza-y-c%C3%B3mo"><i class="fa fa-check"></i><b>2.5.3</b> Qué se analiza y cómo</a></li>
+<li class="chapter" data-level="2.5.4" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#carga-de-datos"><i class="fa fa-check"></i><b>2.5.4</b> Carga de Datos</a></li>
+<li class="chapter" data-level="2.5.5" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#exploracion-inicial"><i class="fa fa-check"></i><b>2.5.5</b> Exploracion inicial</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#naturaleza-de-los-datos"><i class="fa fa-check"></i><b>2.6</b> Naturaleza de los datos</a></li>
+<li class="chapter" data-level="2.7" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#caracteristicas-del-dataset"><i class="fa fa-check"></i><b>2.7</b> Caracteristicas del dataset</a></li>
+<li class="chapter" data-level="2.8" data-path="analisis-exploratorio-de-datos.html"><a href="analisis-exploratorio-de-datos.html#revision-de-datos-faltantes"><i class="fa fa-check"></i><b>2.8</b> Revision de datos faltantes</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analisis-univariado.html"><a href="analisis-univariado.html"><i class="fa fa-check"></i><b>3</b> Analisis Univariado</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analisis-univariado.html"><a href="analisis-univariado.html#tasa-de-colocacion-total"><i class="fa fa-check"></i><b>3.1</b> Tasa De colocacion total</a></li>
+<li class="chapter" data-level="3.2" data-path="analisis-univariado.html"><a href="analisis-univariado.html#creditos-de-consumo"><i class="fa fa-check"></i><b>3.2</b> Creditos De Consumo</a></li>
+<li class="chapter" data-level="3.3" data-path="analisis-univariado.html"><a href="analisis-univariado.html#creditos-de-tesoreria"><i class="fa fa-check"></i><b>3.3</b> Creditos De Tesoreria</a></li>
+<li class="chapter" data-level="3.4" data-path="analisis-univariado.html"><a href="analisis-univariado.html#creditos-ordinarios"><i class="fa fa-check"></i><b>3.4</b> Creditos Ordinarios</a></li>
+<li class="chapter" data-level="3.5" data-path="analisis-univariado.html"><a href="analisis-univariado.html#creditos-preferenciales"><i class="fa fa-check"></i><b>3.5</b> Creditos Preferenciales</a></li>
+<li class="chapter" data-level="3.6" data-path="analisis-univariado.html"><a href="analisis-univariado.html#tasa-de-colocacion-br"><i class="fa fa-check"></i><b>3.6</b> Tasa De Colocacion BR</a></li>
+<li class="chapter" data-level="3.7" data-path="analisis-univariado.html"><a href="analisis-univariado.html#la-serie-de-tiempo-evoluci%C3%B3n-hist%C3%B3rica-de-la-tasa-de-colocaci%C3%B3n"><i class="fa fa-check"></i><b>3.7</b> La Serie de Tiempo: Evolución Histórica de la Tasa de Colocación</a>
+<ul>
+<li class="chapter" data-level="3.7.1" data-path="analisis-univariado.html"><a href="analisis-univariado.html#evoluci%C3%B3n-hist%C3%B3rica-de-la-tasa-de-colocaci%C3%B3n-total"><i class="fa fa-check"></i><b>3.7.1</b> Evolución histórica de la Tasa de Colocación Total</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html"><i class="fa fa-check"></i><b>4</b> Analisis Bivariado</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-fecha"><i class="fa fa-check"></i><b>4.1</b> Tasa de colocacion Total vs Fecha</a></li>
+<li class="chapter" data-level="4.2" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-creditos-consumo"><i class="fa fa-check"></i><b>4.2</b> Tasa de Colocacion Total VS Creditos Consumo</a></li>
+<li class="chapter" data-level="4.3" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-creditos-tesoreria"><i class="fa fa-check"></i><b>4.3</b> Tasa de Colocacion Total VS Creditos Tesoreria</a></li>
+<li class="chapter" data-level="4.4" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-creditos-ordinarios"><i class="fa fa-check"></i><b>4.4</b> Tasa de Colocacion Total VS Creditos Ordinarios</a></li>
+<li class="chapter" data-level="4.5" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-creditos-preferenciales"><i class="fa fa-check"></i><b>4.5</b> Tasa de Colocacion Total VS Creditos Preferenciales</a></li>
+<li class="chapter" data-level="4.6" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-tasa-colocacion-br"><i class="fa fa-check"></i><b>4.6</b> Tasa de Colocacion Total VS Tasa Colocacion BR</a></li>
+<li class="chapter" data-level="4.7" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#tasa-de-colocacion-total-vs-tasa-colocacion-sin-tesoreria"><i class="fa fa-check"></i><b>4.7</b> Tasa de Colocacion Total VS Tasa Colocacion Sin Tesoreria</a></li>
+<li class="chapter" data-level="4.8" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#heatmap-de-correlaci%C3%B3n"><i class="fa fa-check"></i><b>4.8</b> Heatmap de Correlación</a></li>
+<li class="chapter" data-level="4.9" data-path="analisis-bivariado.html"><a href="analisis-bivariado.html#serie-de-todas-las-variables"><i class="fa fa-check"></i><b>4.9</b> Serie de todas las variables</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html"><i class="fa fa-check"></i><b>5</b> Construccion Modelo ARIMA</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#prueba-adf-serie-original"><i class="fa fa-check"></i><b>5.1</b> Prueba ADF — Serie original</a></li>
+<li class="chapter" data-level="5.2" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#prueba-kpss-serie-original"><i class="fa fa-check"></i><b>5.2</b> Prueba KPSS — Serie original</a></li>
+<li class="chapter" data-level="5.3" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#prueba-adf-primera-diferencia"><i class="fa fa-check"></i><b>5.3</b> Prueba ADF — Primera diferencia</a></li>
+<li class="chapter" data-level="5.4" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#prueba-kpss-primera-diferencia"><i class="fa fa-check"></i><b>5.4</b> Prueba KPSS — Primera diferencia</a></li>
+<li class="chapter" data-level="5.5" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#funci%C3%B3n-de-autocorrelaci%C3%B3n-acf-y-autocorrelaci%C3%B3n-parcial-pacf"><i class="fa fa-check"></i><b>5.5</b> Función de Autocorrelación (ACF) y Autocorrelación Parcial (PACF)</a></li>
+<li class="chapter" data-level="5.6" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#divisi%C3%B3n-de-la-serie-entrenamiento-80-y-prueba-20"><i class="fa fa-check"></i><b>5.6</b> División de la serie: entrenamiento (80%) y prueba (20%)</a></li>
+<li class="chapter" data-level="5.7" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#b%C3%BAsqueda-de-par%C3%A1metros-%C3%B3ptimos-grid-search-por-aic"><i class="fa fa-check"></i><b>5.7</b> Búsqueda de parámetros óptimos (Grid Search por AIC)</a></li>
+<li class="chapter" data-level="5.8" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#ajuste-del-modelo-arima110"><i class="fa fa-check"></i><b>5.8</b> Ajuste del modelo ARIMA(1,1,0)</a></li>
+<li class="chapter" data-level="5.9" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#ajuste-del-modelo-arima011"><i class="fa fa-check"></i><b>5.9</b> Ajuste del modelo ARIMA(0,1,1)</a></li>
+<li class="chapter" data-level="5.10" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#ajuste-del-modelo-arima013"><i class="fa fa-check"></i><b>5.10</b> Ajuste del modelo ARIMA(0,1,3)</a></li>
+<li class="chapter" data-level="5.11" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#pron%C3%B3stico-sobre-el-conjunto-de-prueba"><i class="fa fa-check"></i><b>5.11</b> Pronóstico sobre el conjunto de prueba</a></li>
+<li class="chapter" data-level="5.12" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#comparaci%C3%B3n-de-m%C3%A9tricas-de-error-mae-rmse-mape-r%C2%B2-aic-bic"><i class="fa fa-check"></i><b>5.12</b> Comparación de métricas de error (MAE, RMSE, MAPE, R², AIC, BIC)</a></li>
+<li class="chapter" data-level="5.13" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#visualizaci%C3%B3n-de-predicciones-arima013"><i class="fa fa-check"></i><b>5.13</b> Visualización de predicciones — ARIMA(0,1,3)</a></li>
+<li class="chapter" data-level="5.14" data-path="construccion-modelo-arima.html"><a href="construccion-modelo-arima.html#an%C3%A1lisis-de-residuos"><i class="fa fa-check"></i><b>5.14</b> Análisis de residuos</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">A Minimal Book Example</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="header">
+<h1 class="title">A Minimal Book Example</h1>
+<p class="author"><em>Yihui Xie</em></p>
+<p class="date"><em>2026-05-06</em></p>
+</div>
+<div id="jesus-barrios-y-jacobo-londoño" class="section level1 hasAnchor" number="1">
+<h1><span class="header-section-number">Chapter 1</span> JESUS BARRIOS Y JACOBO LONDOÑO<a href="index.html#jesus-barrios-y-jacobo-londo%C3%B1o" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+<a href="analisis-exploratorio-de-datos.html" class="navigation navigation-next navigation-unique" aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/rstudio/bookdown-demo/edit/master/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["bookdown-demo.pdf", "bookdown-demo.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>
